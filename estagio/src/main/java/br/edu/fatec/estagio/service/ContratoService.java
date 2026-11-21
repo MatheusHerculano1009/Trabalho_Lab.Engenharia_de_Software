@@ -49,7 +49,7 @@ public class ContratoService {
         return null;
     }
 
-    public void salvarContrato(ContratoDTO dto) {
+    public Contrato salvarContrato(ContratoDTO dto) {
         Contrato contrato;
         if (dto.getId() != null) {
             contrato = contratoRepository.findById(dto.getId()).orElse(new Contrato());
@@ -74,7 +74,7 @@ public class ContratoService {
         contrato.setSupervisor(vazioParaNull(dto.getSupervisor()));
         contrato.setCargoSupervisor(vazioParaNull(dto.getCargoSupervisor()));
 
-        contratoRepository.save(contrato);
+        return contratoRepository.save(contrato);
     }
 
     public ContratoDTO converterParaDto(Contrato contrato) {

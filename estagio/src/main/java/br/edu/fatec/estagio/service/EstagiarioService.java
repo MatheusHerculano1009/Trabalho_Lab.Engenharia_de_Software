@@ -75,7 +75,7 @@ public class EstagiarioService {
         return null;
     }
 
-    public void salvarEstagiario(EstagiarioDTO dto) {
+    public Estagiario salvarEstagiario(EstagiarioDTO dto) {
         Estagiario estagiario;
         if (dto.getId() != null) {
             estagiario = estagiarioRepository.findById(dto.getId()).orElse(new Estagiario());
@@ -98,7 +98,7 @@ public class EstagiarioService {
         estagiario.setEtnia(vazioParaNull(dto.getEtnia()));
         estagiario.setGenero(vazioParaNull(dto.getGenero()));
 
-        estagiarioRepository.save(estagiario);
+        return estagiarioRepository.save(estagiario);
     }
 
     public EstagiarioDTO converterParaDto(Estagiario estagiario) {

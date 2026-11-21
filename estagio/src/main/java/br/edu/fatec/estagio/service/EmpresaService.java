@@ -55,12 +55,12 @@ public class EmpresaService {
         return null;
     }
 
-    public void salvarEmpresa (EmpresaDTO dto) {
+    public Empresa salvarEmpresa (EmpresaDTO dto) {
         Empresa empresa = Empresa.builder().id(dto.getId()).nomeEmpresa(dto.getNomeEmpresa()).cnpj(dto.getCnpj())
         .areaAtuacao(dto.getAreaAtuacao()).cidade(dto.getCidade()).cep(dto.getCep()).email(dto.getEmail()).site(dto.getSite())
         .telefone(dto.getTelefone()).nomeContato(dto.getNomeContato()).cargoContato(dto.getCargoContato())
         .areaDepartamento(dto.getAreaDepartamento()).linkedin(dto.getLinkedin()).build();
-        empresaRepository.save(empresa);
+        return empresaRepository.save(empresa);
     }
 
     public EmpresaDTO converterParaDto (Empresa empresa) {
