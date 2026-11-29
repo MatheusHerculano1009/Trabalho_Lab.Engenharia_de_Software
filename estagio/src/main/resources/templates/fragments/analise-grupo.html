@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+
+    <div th:fragment="grupo(titulo, dados, total)" class="bg-white shadow-sm ring-1 ring-gray-900/5 rounded-xl p-6">
+        <h3 class="text-base font-semibold text-gray-900 mb-4" th:text="${titulo}">Título</h3>
+        <p th:if="${#maps.isEmpty(dados)}" class="text-sm text-gray-400">Sem dados cadastrados.</p>
+        <ul class="space-y-3" th:unless="${#maps.isEmpty(dados)}">
+            <li th:each="item : ${dados}" th:with="percentual=${item.value * 100 / total}">
+                <div class="flex justify-between text-sm mb-1">
+                    <span th:text="${item.key}"
+                          th:classappend="${item.key == 'Não informado'} ? 'text-gray-400 italic' : 'text-gray-700'">Valor</span>
+                    <span class="font-medium text-gray-900"><span th:text="${item.value}">0</span> <span class="text-xs text-gray-400" th:text="'(' + ${percentual} + '%)'">(0%)</span></span>
+                </div>
+                <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-2 bg-indigo-600 rounded-full" th:style="'width:' + ${percentual} + '%'"></div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>

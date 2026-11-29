@@ -45,7 +45,7 @@ public class EstagiarioApiController {
 
     @PostMapping
     public ResponseEntity<EstagiarioResponse> criar(@Valid @RequestBody EstagiarioDTO dto) {
-        dto.setId(null); // cadastro novo: ignora qualquer id enviado
+        dto.setId(null); 
         String erro = estagiarioService.validarRaDuplicado(dto);
         if (erro != null) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, erro);
@@ -58,11 +58,11 @@ public class EstagiarioApiController {
     public EstagiarioResponse atualizar(@PathVariable Long id, @Valid @RequestBody EstagiarioDTO dto) {
         Estagiario existente = buscarOuFalhar(id);
 
-        // Mesma regra da tela: o RA identifica o aluno e não pode ser alterado
+        
         if (!existente.getRa().equals(dto.getRa().trim())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O RA não pode ser alterado.");
         }
-        dto.setId(id); // o id vem sempre da URL
+        dto.setId(id); 
         return EstagiarioResponse.from(estagiarioService.salvarEstagiario(dto));
     }
 

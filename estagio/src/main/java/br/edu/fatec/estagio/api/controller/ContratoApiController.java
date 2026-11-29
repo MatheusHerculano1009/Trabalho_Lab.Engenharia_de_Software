@@ -43,7 +43,7 @@ public class ContratoApiController {
 
     @PostMapping
     public ResponseEntity<ContratoResponse> criar(@Valid @RequestBody ContratoDTO dto) {
-        dto.setId(null); // cadastro novo: ignora qualquer id enviado
+        dto.setId(null); 
         validarRegras(dto);
         Contrato salvo = contratoService.salvarContrato(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(ContratoResponse.from(salvo));
@@ -64,7 +64,7 @@ public class ContratoApiController {
         return ResponseEntity.noContent().build();
     }
 
-    // Empresa e estagiário precisam existir; as datas precisam ser coerentes
+    
     private void validarRegras(ContratoDTO dto) {
         if (empresaService.buscarPorId(dto.getEmpresaId()).isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa não encontrada.");

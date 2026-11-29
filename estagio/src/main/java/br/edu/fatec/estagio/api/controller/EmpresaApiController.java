@@ -41,7 +41,7 @@ public class EmpresaApiController {
 
     @PostMapping
     public ResponseEntity<EmpresaResponse> criar(@Valid @RequestBody EmpresaDTO dto) {
-        dto.setId(null); // cadastro novo: ignora qualquer id enviado
+        dto.setId(null); 
         verificarCnpjDuplicado(dto);
         Empresa salva = empresaService.salvarEmpresa(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(EmpresaResponse.from(salva));
@@ -71,7 +71,7 @@ public class EmpresaApiController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa não encontrada."));
     }
 
-    // Reaproveita a regra de CNPJ duplicado que já existe no service
+    
     private void verificarCnpjDuplicado(EmpresaDTO dto) {
         String erro = empresaService.validarCnpjDuplicado(dto);
         if (erro != null) {

@@ -50,7 +50,7 @@ public class Estagiario {
     private String enderecoEscola;
     private Integer vezesVestibular;
 
-    //Isso é necessário?
+   
     private String faixaRenda; 
     private String etnia;      
     private String genero;     

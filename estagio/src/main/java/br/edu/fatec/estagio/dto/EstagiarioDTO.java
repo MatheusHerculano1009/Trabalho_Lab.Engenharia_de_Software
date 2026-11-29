@@ -61,7 +61,7 @@ public class EstagiarioDTO {
     @Max(value = 20, message = "Valor inválido!")
     private Integer vezesVestibular;
 
-    // É mesmo necessário, ter esses atributos?
+    
     private String faixaRenda;
     private String etnia;
     private String genero;

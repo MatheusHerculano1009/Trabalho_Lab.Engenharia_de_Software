@@ -83,7 +83,7 @@ public class EstagiarioController {
 
         estagiarioService.salvarEstagiario(dto);
 
-        // Mensagem exibida uma única vez na listagem.
+        
         if (edicao) {
             redirect.addFlashAttribute("sucesso", "Estagiário atualizado com sucesso.");
         } else {
